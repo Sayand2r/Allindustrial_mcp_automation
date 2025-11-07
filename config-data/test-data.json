@@ -1,0 +1,151 @@
+{
+  "baseURL": "https://allindustrial.com",
+  "testQueries": {
+    "primary": "Radius",
+    "searchSuggestions": "Radius",
+    "partialMatching": [
+      { "partial": "lap", "expectedMatches": ["laptop"], "description": "Laptop partial matching" },
+      { "partial": "tab", "expectedMatches": ["table", "tablet"], "description": "Table/tablet partial matching" },
+      { "partial": "pho", "expectedMatches": ["phone"], "description": "Phone partial matching" },
+      { "partial": "com", "expectedMatches": ["computer", "component"], "description": "Computer/component partial matching" },
+      { "partial": "bear", "expectedMatches": ["bearing"], "description": "Bearing partial matching" },
+      { "partial": "tool", "expectedMatches": ["tools"], "description": "Tools partial matching" },
+      { "partial": "scr", "expectedMatches": ["screw", "screws", "screwdriver"], "description": "Screw-related partial matching" },
+      { "partial": "mot", "expectedMatches": ["motor"], "description": "Motor partial matching" },
+      { "partial": "met", "expectedMatches": ["metal"], "description": "Metal partial matching" },
+      { "partial": "safe", "expectedMatches": ["safety"], "description": "Safety partial matching" }
+    ],
+    "testPlanPartials": ["lap", "tab", "pho", "com"],
+    "positionMatching": [
+      { "partial": "scr", "position": "beginning", "examples": ["screw", "screwdriver", "screen"] },
+      { "partial": "ool", "position": "end", "examples": ["tool", "school", "cool"] },
+      { "partial": "ear", "position": "middle", "examples": ["bearing", "gear", "clear"] },
+      { "partial": "ing", "position": "end", "examples": ["bearing", "ring", "spring"] },
+      { "partial": "met", "position": "beginning", "examples": ["metal", "meter", "method"] },
+      { "partial": "aft", "position": "middle", "examples": ["shaft", "craft", "draft"] }
+    ],
+    "priorityTests": [
+      {
+        "partial": "tool",
+        "expectedPriority": ["tool", "tools", "toolbox"],
+        "description": "Exact and close matches should be prioritized"
+      },
+      {
+        "partial": "bear",
+        "expectedPriority": ["bearing", "bearings"],
+        "description": "Complete word matches should rank higher"
+      },
+      {
+        "partial": "safe",
+        "expectedPriority": ["safety", "safe"],
+        "description": "Safety-related terms should be grouped"
+      }
+    ],
+    "singleCharacters": ["t", "s", "c", "b", "m", "p", "r", "l"],
+    "invalidQueries": [
+      "bdfgsd",
+      "xyz123invalid",
+      "qwertyuiop",
+      "nonexistentproduct99999",
+      "!@#$%^&*()",
+      "zzzzzzzzzzz"
+    ],
+    "specialCharacters": [
+      { "input": "@#$%", "description": "Test plan special chars" },
+      { "input": "***", "description": "Test plan asterisks" },
+      { "input": "!!!", "description": "Test plan exclamation marks" }
+    ],
+    "validRecoveryQuery": "radius",
+    "skuQueries": [
+      "SKU123",
+      "PART-456",
+      "MODEL789"
+    ],
+    "productDescriptions": [
+      "high quality bearing",
+      "durable metal tool",
+      "safety equipment"
+    ]
+  },
+  "timeouts": {
+    "pageLoad": 5000,
+    "autocompleteResponse": 1500,
+    "hoverDelay": 2000,
+    "clickDelay": 1000,
+    "searchDelay": 2000,
+    "suggestionLoad": 3000
+  },
+  "expectations": {
+    "minSuggestions": 1,
+    "maxWaitTime": 10000,
+    "partialMatchThreshold": 0.5,
+    "relevanceThreshold": 0.6,
+    "singleCharSuccessRate": 0.5,
+    "specialCharHandlingRate": 0.8,
+    "mixedInputHandlingRate": 0.85
+  },
+  "mixedInputs": [
+    "radius@domain.com",
+    "product#123",
+    "search*terms",
+    "item-name_v2",
+    "category/subcategory",
+    "part(small)",
+    "model[2024]",
+    "brand+model",
+    "price<100",
+    "quantity>=5",
+    "type=bearing",
+    "name:value",
+    "tag;separated;list",
+    "path\\to\\file",
+    "url://example.com",
+    "phone+1-555-123",
+    "reference#ABC-123",
+    "version.1.2.3"
+  ],
+  "edgeCases": [
+    { "query": "", "description": "Empty string" },
+    { "query": " ", "description": "Single space" },
+    { "query": "   ", "description": "Multiple spaces" },
+    { "query": "\t", "description": "Tab character" },
+    { "query": "\n", "description": "Newline character" },
+    { "query": "1234567890", "description": "Numbers only" },
+    { "query": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "description": "Very long string" },
+    { "query": "😀😀😀", "description": "Emoji characters" }
+  ],
+  "navigationPatterns": {
+    "searchResultsIndicators": [
+      "search",
+      "q=",
+      "query=",
+      "results"
+    ],
+    "resultPageElements": [
+      "results",
+      "products",
+      "items",
+      "[class*=\"product\"]",
+      "[class*=\"result\"]",
+      "[class*=\"search\"]"
+    ]
+  },
+  "securityTests": [
+    "<script>alert(\"xss\")</script>",
+    "\"><script>alert(\"xss\")</script>",
+    "javascript:alert(\"xss\")",
+    "<iframe src=\"javascript:alert('xss')\"></iframe>",
+    "<img src=\"x\" onerror=\"alert('xss')\">",
+    "onmouseover=\"alert('xss')\"",
+    "${alert(\"xss\")}",
+    "{{alert(\"xss\")}}",
+    "SELECT * FROM users",
+    "'; DROP TABLE users; --",
+    "../../../etc/passwd",
+    "..\\..\\..\\windows\\system32",
+    "${7*7}",
+    "{{7*7}}",
+    "<%=7*7%>",
+    "#{{7*7}}"
+  ]
+}

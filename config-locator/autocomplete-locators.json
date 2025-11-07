@@ -1,0 +1,97 @@
+{
+  "locators": {
+    "SearchBox": "(//input[@id='search_query_adv'])[1]",
+    "searchInputFallbacks": [
+      "input[type=\"search\"]",
+      "input[name*=\"search\"]",
+      "input[id*=\"search\"]",
+      ".search-input",
+      "#search",
+      "[data-testid*=\"search\"]"
+    ],
+    "leftBarSuggestions": [
+      "//div[@class='ss-autocomplete-left']"
+    ],
+    "rightBarFacets": [
+      "//div[@class='ss-autocomplete-facets']"
+    ],
+    "rightBarfacetvalues": [
+      "//div[@class='ss-autocomplete-facet-values']"
+    ],
+    "rightBarProducts": [
+       "//div[@class='ss-autocomplete-products']"
+    ],
+    "rightBarProductItemsview": [
+      "//div[@class='productView-product']"
+    ],
+    "autocompleteLayout": "//div[@class='ss-autocomplete-layout']",
+    "autocompleteContainers": [
+      "div[class*=\"autocomplete\"]",
+      "div[class*=\"suggestions\"]",
+      ".ss-autocomplete"
+    ],
+    "suggestionItems": [
+      "li",
+      "div[class*=\"item\"]",
+      "a"
+    ],
+    "productItems": [
+      "div[class*=\"product\"]",
+      "a",
+      "li"
+    ],
+    "productNameElements": [
+      "[class*=\"name\"]",
+      "[class*=\"title\"]",
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6"
+    ],
+    "errorElements": [
+      ".error",
+      ".alert",
+      "[class*=\"error\"]",
+      "[class*=\"invalid\"]",
+      "[role=\"alert\"]"
+    ],
+    "messageContainers": [
+      "div[class*=\"message\"]",
+      "div[class*=\"error\"]",
+      "div[class*=\"empty\"]",
+      "div[class*=\"no-results\"]",
+      ".no-results",
+      ".empty-results",
+      ".no-products"
+    ],
+    "resultPageElements": [
+      "div",
+      "section", 
+      "main"
+    ],
+    "resultPageIndicators": [
+      ":has-text(\"results\")",
+      ":has-text(\"products\")",
+      ":has-text(\"items\")",
+      "[class*=\"product\"]",
+      "[class*=\"result\"]",
+      "[class*=\"search\"]"
+    ],
+    "bodyElement": "body",
+    "filterTextSelector": "{ hasText: /.+/ }",
+    "suggestionSelector": "*",
+    "hoverableElements": "[class*=\"item\"], li, a, div",
+    "clickableElements": "a, button, [role=\"button\"], [tabindex], li[class*=\"item\"]",
+    "facetElements": "[class*=\"facet\"], [class*=\"filter\"], li, a",
+    "facetContainers": [
+      "//div[@class='ss-autocomplete-facets']",
+      "[class*=\"facet\"]",
+      "[class*=\"filter\"]"
+    ],
+    "facetValueContainers": [
+      "//div[@class='ss-autocomplete-facet-values']"
+    ]
+  }
+}

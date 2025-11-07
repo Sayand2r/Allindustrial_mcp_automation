@@ -1,0 +1,228 @@
+Test Case Name,Steps,Expected Result,Test Data
+TC_01: Search Suggestions Display,"1. Open the application homepage
+2. Click on the search input field
+3. Type the search term
+4. Wait for autocomplete dropdown to appear
+5. Observe the autocomplete dropdown layout","1. Autocomplete dropdown should appear within 2-3 seconds
+2. Suggestions list should be visible on the left side
+3. Product previews should be visible on the right side
+4. Facet filters should be displayed
+5. At least 5-10 suggestions should appear
+6. No overlapping or layout issues
+7. Search input should retain the typed text",Search Term: 'Radius'
+TC_02: Empty Search Handling,"1. Open the application homepage
+2. Click on the search input field
+3. Clear any existing text
+4. Keep the search field empty
+5. Observe the behavior","1. No autocomplete dropdown should appear for empty search
+2. If dropdown appears, it should show minimal or no suggestions
+3. No error messages should be displayed
+4. Search field should remain functional",Search Term: '' (empty string)
+TC_03: Search Response Time,"1. Open the application homepage
+2. Click on the search input field
+3. Start typing the search term
+4. Measure time until autocomplete appears
+5. Note the response time","1. Autocomplete should appear within 1-2 seconds
+2. Response time should not exceed 3 seconds
+3. Suggestions should load completely
+4. No loading delays or freezing",Search Term: 'Radius'
+TC_04: Performance Consistency,"1. Open the application homepage
+2. Search for first term and note response time
+3. Clear and search for second term
+4. Clear and search for third term
+5. Compare all response times","1. All searches should respond within 3 seconds
+2. Response times should be consistent (±500ms)
+3. No degradation in performance
+4. Each search should return relevant results","Search Terms: 'Radius', 'Bear', 'Steel', 'Tool'"
+TC_05: Rapid Typing Handling,"1. Open the application homepage
+2. Click on search input field
+3. Type the search term very quickly
+4. Observe autocomplete behavior
+5. Check final results","1. System should handle rapid input without crashing
+2. Autocomplete should appear after typing stops
+3. Final suggestions should match the complete term
+4. No duplicate or incorrect suggestions",Search Term: 'Radius' (typed rapidly)
+TC_06: Delayed Response Handling,"1. Open the application homepage
+2. Type search term slowly
+3. Wait for autocomplete at different intervals
+4. Observe when results appear","1. Autocomplete should eventually appear
+2. System should remain responsive
+3. No timeout errors
+4. Partial results may load progressively",Search Term: 'Radius'
+TC_07: Hover on Suggestions,"1. Open the application homepage
+2. Type search term in search field
+3. Wait for autocomplete to appear
+4. Hover mouse over different suggestions
+5. Observe the preview area","1. Product previews should appear on hover
+2. Preview should show related products
+3. Visual highlighting on hovered suggestion
+4. Preview updates for each suggestion
+5. Smooth transition between previews",Search Term: 'Radius'
+TC_08: Rapid Hover Movement,"1. Open the application homepage
+2. Type search term and wait for autocomplete
+3. Move mouse rapidly between suggestions
+4. Hover quickly over multiple items
+5. Check system stability","1. System should remain stable
+2. No flickering or visual glitches
+3. Previews should update smoothly
+4. No performance degradation
+5. Autocomplete should remain functional",Search Term: 'Radius'
+TC_09: Sustained Hover State,"1. Open the application homepage
+2. Type search term and wait for autocomplete
+3. Hover over one suggestion
+4. Keep mouse on same suggestion for 5 seconds
+5. Move mouse away","1. Preview should remain stable during hover
+2. No automatic dismissal of preview
+3. Preview content should not change
+4. Preview disappears when mouse moves away",Search Term: 'Radius'
+TC_10: Click on Suggestion,"1. Open the application homepage
+2. Type search term in search field
+3. Wait for autocomplete suggestions
+4. Click on the first suggestion
+5. Observe navigation behavior","1. Should navigate to search results page
+2. Results should match clicked suggestion
+3. URL should update appropriately
+4. Search term should be retained
+5. Relevant products should be displayed",Search Term: 'Radius'
+TC_11: Preview to Results Consistency,"1. Open the application homepage
+2. Type search term and wait for autocomplete
+3. Hover to see product preview
+4. Note preview products
+5. Click the suggestion
+6. Compare results with preview","1. Results page should show similar products
+2. At least some preview products should appear in results
+3. Results should be relevant to suggestion
+4. No completely different products",Search Term: 'Radius'
+TC_12: Multiple Suggestion Clicks,"1. Open the application homepage
+2. Search and click first suggestion
+3. Go back to homepage
+4. Search different term and click suggestion
+5. Repeat for third term","1. Each click should navigate correctly
+2. Results should match respective suggestions
+3. Navigation should work consistently
+4. No errors or broken pages","Search Terms: 'Radius', 'Bear', 'Tool'"
+TC_13: Hover on Facets,"1. Open the application homepage
+2. Type search term in search field
+3. Wait for autocomplete with facets
+4. Hover mouse over different facets
+5. Observe facet behavior","1. Facet should show visual feedback on hover
+2. Facet values may appear on hover
+3. Clear indication of clickable facets
+4. No layout issues",Search Term: 'Radius'
+TC_14: Click on Facets,"1. Open the application homepage
+2. Type search term and wait for autocomplete
+3. Click on any visible facet
+4. Observe navigation and filtering","1. Should navigate to filtered results
+2. Selected facet filter should be applied
+3. Results should match facet criteria
+4. Filter should be clearly indicated",Search Term: 'Radius'
+TC_15: Click on Product Preview,"1. Open the application homepage
+2. Type search term in search field
+3. Wait for product previews to appear
+4. Click on any product preview
+5. Observe navigation","1. Should navigate to product detail page
+2. Correct product should be displayed
+3. Product information should be complete
+4. Back navigation should work",Search Term: 'Radius'
+TC_16: Search by SKU,"1. Open the application homepage
+2. Type a product SKU number
+3. Wait for autocomplete results
+4. Observe suggestions and products","1. Relevant SKU matches should appear
+2. Exact SKU match should be prioritized
+3. Product with matching SKU should display
+4. Quick product identification","SKU Numbers: '45070638', 'SKU123', 'PART-456'"
+TC_17: Partial SKU Search,"1. Open the application homepage
+2. Type partial SKU (first 3-4 characters)
+3. Wait for autocomplete results
+4. Check matching products","1. Products with partial SKU match should appear
+2. All suggestions should contain the partial SKU
+3. Multiple matching products may display
+4. Results should be relevant","Partial SKUs: '450', '123', 'SKU', 'PART'"
+TC_18: Search by Product Description,"1. Open the application homepage
+2. Type descriptive product terms
+3. Wait for autocomplete suggestions
+4. Review suggestion relevance","1. Suggestions should match description keywords
+2. Related products should appear
+3. Relevant categories should show
+4. Meaningful suggestions based on description","Descriptions: 'high quality bearing', 'durable metal tool', 'safety equipment'"
+TC_19: Complex Description Search,"1. Open the application homepage
+2. Type detailed product description
+3. Wait for autocomplete results
+4. Analyze suggestion quality","1. System should handle long descriptions
+2. Most relevant products should appear first
+3. Keywords should be recognized
+4. No timeout or errors","Descriptions: 'heavy duty industrial bearing', 'stainless steel cutting tool', 'high performance safety gear'"
+TC_20: Invalid Search Query,"1. Open the application homepage
+2. Type nonsense/invalid search term
+3. Wait for response
+4. Observe message or behavior","1. 'No products found' message should appear
+2. Clear indication of no results
+3. Search field should remain functional
+4. No error messages or crashes","Invalid Terms: 'xyzabc123', 'qwerty99999', '!!!!!'"
+TC_21: Multiple Invalid Queries,"1. Open the application homepage
+2. Search for first invalid term
+3. Clear and search second invalid term
+4. Try multiple invalid searches
+5. Check consistency","1. Consistent 'No products found' behavior
+2. Same handling for all invalid queries
+3. System should remain stable
+4. Search functionality maintained",Multiple invalid terms from test data
+TC_22: Recovery After Invalid Search,"1. Open the application homepage
+2. Search for invalid term first
+3. Clear and search for valid term
+4. Check if results appear normally","1. Valid search should work after invalid
+2. Normal suggestions should appear
+3. No residual effects from invalid search
+4. Full functionality restored",Invalid term followed by 'Radius'
+TC_23: Edge Case Handling,"1. Open the application homepage
+2. Enter special characters or edge cases
+3. Try very long strings
+4. Try numbers only
+5. Check system stability","1. System should not crash
+2. Graceful handling of edge cases
+3. Appropriate messages or empty results
+4. Search input remains functional","Special characters, long strings, numbers only"
+TC_24: Partial Word Search,"1. Open the application homepage
+2. Type partial word (3-4 characters)
+3. Wait for autocomplete suggestions
+4. Check if suggestions contain partial","1. Suggestions containing partial should appear
+2. Partial match anywhere in product name
+3. Relevant products should be found
+4. Good number of matches","Partial words: 'rad', 'bear', 'met'"
+TC_25: Comprehensive Partial Matching,"1. Open the application homepage
+2. Test various partial patterns
+3. Try beginning, middle, end partials
+4. Check match quality","1. Different partial positions should work
+2. Beginning matches may be prioritized
+3. Consistent partial matching behavior
+4. Reasonable number of results",Various partial patterns from test data
+TC_26: Word Position Matching,"1. Open the application homepage
+2. Test partial at word beginning
+3. Test partial in word middle
+4. Test partial at word end
+5. Compare effectiveness","1. All positions should return results
+2. Beginning matches might be more relevant
+3. Consistent behavior across positions
+4. No position should cause errors","Position-specific partials: 'bear' (beginning), 'adi' (middle), 'ing' (end)"
+TC_27: Search Result Prioritization,"1. Open the application homepage
+2. Type ambiguous partial term
+3. Check order of suggestions
+4. Verify most relevant appear first","1. Most relevant matches should appear at top
+2. Exact matches prioritized over partial
+3. Logical ordering of suggestions
+4. Popular items may rank higher",Ambiguous terms from priority test data
+TC_28: Single Character Search,"1. Open the application homepage
+2. Type single character (a-z, 0-9)
+3. Wait for autocomplete response
+4. Check if results appear","1. May show results or require minimum characters
+2. If results show, should start with that character
+3. No system errors
+4. Clear behavior (results or min char message)","Single characters: 'a', 'b', 's', '1', '5'"
+TC_29: Special Character Handling,"1. Open the application homepage
+2. Enter special characters (@, #, %, &)
+3. Try brackets and quotes
+4. Enter mathematical symbols
+5. Check system response","1. System should not crash
+2. Either show no results or filter characters
+3. Search input should remain functional
+4. No error messages or broken UI","Special characters: '@', '#', '%', '&', '()', '[]', '+', '-'"""
